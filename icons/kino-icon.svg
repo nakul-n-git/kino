@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- any -->
+  <defs>
+    <radialGradient id="bgGlow" cx="32%" cy="22%" r="76%">
+      <stop offset="0%" stop-color="#322240"/>
+      <stop offset="52%" stop-color="#18101f"/>
+      <stop offset="100%" stop-color="#0b070c"/>
+    </radialGradient>
+    <radialGradient id="centerAura" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#f3be56" stop-opacity="0.14"/>
+      <stop offset="65%" stop-color="#a78bfa" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0b070c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe8a8"/>
+      <stop offset="52%" stop-color="#f3be56"/>
+      <stop offset="100%" stop-color="#c9851e"/>
+    </linearGradient>
+    <linearGradient id="arcGrad" x1="8%" y1="10%" x2="92%" y2="90%">
+      <stop offset="0%" stop-color="#ffe299"/>
+      <stop offset="48%" stop-color="#f3be56"/>
+      <stop offset="82%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="duneBack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f3be56" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0d090e" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="duneFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d99b38" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#0d090e" stop-opacity="0.0"/>
+    </linearGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Base -->
+  <rect width="512" height="512" fill="url(#bgGlow)"/>
+  <circle cx="256" cy="246" r="220" fill="url(#centerAura)"/>
+
+  <!-- Layered rolling sand-dune / sparkline horizon -->
+  <path d="M0 398 Q92 360 184 392 T368 356 T512 388 L512 512 L0 512 Z" fill="url(#duneBack)"/>
+  <path d="M0 426 Q116 402 222 428 T420 394 T512 420 L512 512 L0 512 Z" fill="url(#duneFront)"/>
+  <path d="M0 398 Q92 360 184 392 T368 356 T512 388" fill="none" stroke="#f3be56" stroke-opacity="0.42" stroke-width="3.2"/>
+
+  <!-- Subtle outer frame (journal margin) -->
+  <rect x="44" y="44" width="424" height="424" rx="92" fill="none" stroke="#f3be56" stroke-opacity="0.14" stroke-width="2"/>
+
+  <!-- Rating / progress arc ring -->
+  <circle cx="252" cy="248" r="134" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="11"/>
+  <path d="M252 114 A134 134 0 1 1 139.5 315.5" fill="none" stroke="url(#arcGrad)" stroke-width="13" stroke-linecap="round" filter="url(#softGlow)"/>
+
+  <!-- Subtle degree ticks on the arc (analytics cue) -->
+  <line x1="252" y1="96" x2="252" y2="108" stroke="#ffe299" stroke-opacity="0.7" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="386" y1="248" x2="398" y2="248" stroke="#c084fc" stroke-opacity="0.65" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="252" y1="384" x2="252" y2="396" stroke="#f3be56" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Play glyph (cinema anchor) -->
+  <path d="M214 190 L322 248 L214 306 Z" fill="url(#goldFill)" filter="url(#softGlow)"/>
+
+  <!-- Journal ledger ticks on the right (diary cue) -->
+  <line x1="342" y1="212" x2="386" y2="212" stroke="#ffe299" stroke-opacity="0.88" stroke-width="8.5" stroke-linecap="round"/>
+  <line x1="342" y1="248" x2="404" y2="248" stroke="#f3be56" stroke-opacity="0.62" stroke-width="8.5" stroke-linecap="round"/>
+  <line x1="342" y1="284" x2="374" y2="284" stroke="#c084fc" stroke-opacity="0.58" stroke-width="8.5" stroke-linecap="round"/>
+</svg>
