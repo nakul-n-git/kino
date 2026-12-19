@@ -104,9 +104,9 @@
   .ch-col:hover .ch-lbl,.ch-col.active .ch-lbl{color:var(--gold);font-weight:600}
 
   /* Missing Metadata Lists (Settings) */
-  .miss-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
-  @media(min-width:600px){.miss-grid{grid-template-columns:1fr 1fr}}
-  .miss-box{background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .miss-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px;width:100%;box-sizing:border-box}
+  @media(min-width:600px){.miss-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+  .miss-box{background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0;max-width:100%;box-sizing:border-box;overflow:hidden}
   .miss-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:12.5px;font-weight:700}
   .miss-list{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto}
   .miss-item{
@@ -370,8 +370,11 @@
   }
   .p-chip:hover{border-color:var(--line-gold);color:var(--gold)}
   .p-chip.active{background:rgba(243,190,86,.16);border-color:var(--gold);color:var(--gold)}
-  .bulk-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
-  .bulk-row input{flex:1;min-width:110px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:6px 9px;font-size:12px;outline:none}
+  .bulk-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;width:100%;box-sizing:border-box}
+  .bulk-row input{flex:1 1 100%;min-width:0;width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:8px 10px;font-size:12.5px;outline:none}
+  .bulk-actions{display:flex;gap:6px;width:100%;align-items:center}
+  .bulk-actions .btn{flex:none;justify-content:center;text-align:center}
+  .bulk-actions .gold-row{flex:1}
   .bulk-row input:focus{border-color:var(--gold)}
   .bulk-chk{accent-color:var(--gold);width:15px;height:15px;flex:none;cursor:pointer}
   .miss-item-l{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
@@ -813,8 +816,10 @@
           <div class="miss-hdr"><span>Missing Language</span><span id="missLangCnt" style="color:var(--gold)">0</span></div>
           <div class="bulk-row">
             <input id="bulkLangInput" placeholder="e.g. Tamil">
-            <button class="btn" id="bulkLangAllBtn" type="button" style="padding:6px 9px;font-size:11.5px">All</button>
-            <button class="btn gold-row" id="bulkLangApplyBtn" type="button" style="padding:6px 10px;font-size:11.5px">Apply</button>
+            <div class="bulk-actions">
+              <button class="btn" id="bulkLangAllBtn" type="button" style="padding:7px 12px;font-size:12px">All</button>
+              <button class="btn gold-row" id="bulkLangApplyBtn" type="button" style="padding:7px 14px;font-size:12px">Apply</button>
+            </div>
           </div>
           <div class="miss-list" id="missLangList"></div>
         </div>
@@ -822,8 +827,10 @@
           <div class="miss-hdr"><span>Missing Country</span><span id="missCountryCnt" style="color:var(--gold)">0</span></div>
           <div class="bulk-row">
             <input id="bulkCountryInput" placeholder="e.g. India">
-            <button class="btn" id="bulkCountryAllBtn" type="button" style="padding:6px 9px;font-size:11.5px">All</button>
-            <button class="btn gold-row" id="bulkCountryApplyBtn" type="button" style="padding:6px 10px;font-size:11.5px">Apply</button>
+            <div class="bulk-actions">
+              <button class="btn" id="bulkCountryAllBtn" type="button" style="padding:7px 12px;font-size:12px">All</button>
+              <button class="btn gold-row" id="bulkCountryApplyBtn" type="button" style="padding:7px 14px;font-size:12px">Apply</button>
+            </div>
           </div>
           <div class="miss-list" id="missCountryList"></div>
         </div>
